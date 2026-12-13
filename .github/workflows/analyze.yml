@@ -1,0 +1,62 @@
+name: "analyze"
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    paths-ignore:
+      - '**.md'
+  schedule:
+    - cron: '34 10 * * 2'
+
+jobs:
+  cancel-previous-runs:
+    name: Cancel previous runs
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.commits[0].message, '[skip ci]') && !contains(github.event.commits[0].message, '[ci skip]')"
+    steps:
+      - uses: styfle/cancel-workflow-action@0.13.1
+        with:
+          access_token: ${{ github.token }}
+
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.commits[0].message, '[skip ci]') && !contains(github.event.commits[0].message, '[ci skip]')"
+    needs: cancel-previous-runs
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ 'go', 'javascript-typescript' ]
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+
+    - name: Set up Go
+      uses: actions/setup-go@v7
+      with:
+        go-version-file: 'go.mod'
+      if: ${{ matrix.language == 'go' }}
+
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v4.39.5
+      with:
+        languages: ${{ matrix.language }}
+      timeout-minutes: 10
+
+    - name: Autobuild
+      uses: github/codeql-action/autobuild@v4.39.5
+      if: ${{ matrix.language != 'go' }}
+      timeout-minutes: 30
+
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v4.39.5
+      with:
+        category: "/language:${{matrix.language}}"

@@ -1,0 +1,101 @@
+# If you prefer the allow list template instead of the deny list, see community template:
+# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
+#
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+# Go workspace file
+go.work
+
+cmd/__debug_bin*
+cmd/main
+cmd/cmd
+cmd/lc_*/
+cmd/site
+fixtures/migration/*_private.sql
+.DS_Store
+
+# Database files
+*.db
+mycart.db
+
+.cursor/
+.playwright-mcp/
+.svelte-kit/
+web/*/build/
+.shared/
+docker/docker-compose_private.yml
+/graphify-out/
+
+# Runtime directories
+lc_base/
+lc_*/
+tmp/
+
+# Swagger documentation (auto-generated)
+docs/swagger/docs.go
+docs/swagger/swagger.json
+docs/swagger/swagger.yaml
+
+# E2E test reports
+docs/e2e/
+
+# Compiled binary
+mycart
+mycart-linux
+mycart-test
+main
+
+# Temporary files
+docker/Dockerfile.dev.bak
+web/admin/package-lock.json
+web/site/package-lock.json
+
+CLAUDE.md
+
+test-output.log
+test-results/
+playwright-report/
+.vitest-attachments/
+__screenshots__/
+reference/
+
+# VitePress cache
+docs/.vitepress/cache/
+
+# Generated from root README.md
+docs/readme.md
+
+# Session the e2e suite shares between global setup and the tests
+e2e/.auth/
+Makefile
+fixtures/migration/20230714135999_migration_name.sql
